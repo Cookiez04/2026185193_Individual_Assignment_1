@@ -1,0 +1,19 @@
+<project name="CSC584PersonalProfile" default="build">
+    <property name="glassfish.home" location="C:/Program Files/glassfish-4.1.1/glassfish"/>
+    <property name="servlet.api" location="${glassfish.home}/modules/javax.servlet-api.jar"/>
+    <target name="build">
+        <available file="${servlet.api}" property="servlet.api.present"/>
+        <fail unless="servlet.api.present" message="Set -Dglassfish.home to the GlassFish directory containing modules/javax.servlet-api.jar."/>
+        <mkdir dir="build/classes"/>
+        <mkdir dir="dist"/>
+        <javac srcdir="src/java" destdir="build/classes" source="1.8" target="1.8"
+               encoding="UTF-8" includeantruntime="false" classpath="${servlet.api}"/>
+        <war destfile="dist/CSC584PersonalProfile.war" basedir="web" needxmlfile="false">
+            <classes dir="build/classes"/>
+        </war>
+    </target>
+    <target name="clean">
+        <delete dir="build"/>
+        <delete dir="dist"/>
+    </target>
+</project>
